@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b16">
+<meta name="description" content="NEP AI STUDIO — turn ideas and photos into video concepts.">
+<link rel="manifest" href="manifest.json">
+<title>NEP AI STUDIO</title>
+<style>
+:root{color-scheme:dark;--bg:#090b16;--panel:#14182a;--panel2:#1b2036;--line:#2b3150;--muted:#a4abc4;--text:#f7f8ff;--accent:#9b7cff;--accent2:#54d6c8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#202044 0,#090b16 55%);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);min-height:100vh}
+.wrap{max-width:720px;margin:auto;padding:22px 16px 42px}.top{display:flex;align-items:center;gap:12px;margin-bottom:24px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#9b7cff,#54d6c8);display:grid;place-items:center;color:#080b16;font-weight:900;font-size:19px;box-shadow:0 8px 28px #7e6cff44}.brand{font-weight:850;letter-spacing:.08em;font-size:17px}.tag{font-size:12px;color:var(--muted);margin-top:2px}
+h1{font-size:29px;line-height:1.1;margin:0 0 9px} .sub{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 22px}
+.card{background:linear-gradient(160deg,#191e34ee,#111526ee);border:1px solid var(--line);border-radius:20px;padding:17px;margin:14px 0;box-shadow:0 14px 40px #0003}
+.label{font-size:13px;font-weight:750;margin-bottom:10px;display:block}.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mode{border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:13px;color:var(--text);text-align:left;cursor:pointer}.mode.active{border-color:var(--accent);background:#292348}.mode b{display:block;margin:4px 0}.mode small{color:var(--muted);font-size:11px}
+textarea,input,select{width:100%;border:1px solid var(--line);background:#0d1120;color:var(--text);border-radius:12px;padding:13px;font:inherit;outline:none}textarea{min-height:112px;resize:vertical}textarea:focus,input:focus,select:focus{border-color:var(--accent)}
+.upload{border:1px dashed #6d7198;border-radius:14px;padding:18px;text-align:center;background:#0d1120;color:var(--muted);cursor:pointer}.upload strong{display:block;color:var(--text);margin:5px}.upload input{display:none}.preview{display:none;width:100%;max-height:240px;object-fit:contain;margin-top:12px;border-radius:12px;background:#05060b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:9px}
+button.primary{width:100%;border:0;border-radius:14px;padding:15px;font-weight:850;font-size:15px;color:#080b16;background:linear-gradient(100deg,#a78bfa,#61e2d3);cursor:pointer;margin-top:6px}
+.notice{border:1px solid #665b37;background:#292313;color:#f2dfa8;border-radius:13px;padding:12px;font-size:12px;line-height:1.5;margin-top:14px}
+.status{font-size:12px;color:var(--muted);margin-top:10px;min-height:18px}.footer{text-align:center;color:#7f86a5;font-size:11px;margin-top:24px}
+@media(max-width:420px){h1{font-size:26px}.wrap{padding:17px 13px 32px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="logo">N</div>
+    <div><div class="brand">NEP AI STUDIO</div><div class="tag">Your ideas. Your videos.</div></div>
+  </header>
+  <h1>Create videos from your imagination.</h1>
+  <p class="sub">Describe a scene or choose a photo. This is the first app prototype; AI generation will be connected in a later version.</p>
+
+  <section class="card">
+    <span class="label">1. Choose how to create</span>
+    <div class="modes">
+      <button class="mode active" id="textMode" type="button"><span>✍️</span><b>Text to video</b><small>Start with your idea</small></button>
+      <button class="mode" id="photoMode" type="button"><span>🖼️</span><b>Photo to video</b><small>Animate a picture</small></button>
+    </div>
+  </section>
+
+  <section class="card">
+    <label class="label" for="prompt">2. Describe your video</label>
+    <textarea id="prompt" placeholder="Example: A cinematic view of the Himalayas at sunrise, clouds moving between snowy mountains, slow camera movement..."></textarea>
+    <div class="hint">Tip: Describe the subject, location, movement, lighting and visual style.</div>
+  </section>
+
+  <section class="card" id="photoCard" style="display:none">
+    <span class="label">3. Upload a photo</span>
+    <label class="upload" for="photoFile">＋<strong>Choose a photo</strong><span>JPG, PNG or WEBP</span><input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+    <img id="preview" class="preview" alt="Selected photo preview">
+  </section>
+
+  <section class="card">
+    <span class="label">4. Video settings</span>
+    <div class="grid">
+      <div><label class="label" for="ratio">Aspect ratio</label><select id="ratio"><option>9:16 (TikTok / Reels)</option><option>16:9 (YouTube)</option><option>1:1 (Square)</option></select></div>
+      <div><label class="label" for="length">Length</label><select id="length"><option>5 seconds</option><option>10 seconds</option><option>15 seconds</option></select></div>
+    </div>
+  </section>
+
+  <button class="primary" id="generate">✨ Prepare my video</button>
+  <div class="status" id="status" aria-live="polite"></div>
+  <div class="notice"><b>Prototype notice:</b> This version lets you explore the app layout and select a prompt/photo. It does not generate a video yet. We must connect an AI video service before real generation works. Never enter passwords or payment details here.</div>
+  <div class="footer">NEP AI STUDIO · Prototype v0.1</div>
+</main>
+<script>
+const textMode=document.getElementById('textMode'), photoMode=document.getElementById('photoMode');
+const photoCard=document.getElementById('photoCard'), photoFile=document.getElementById('photoFile'), preview=document.getElementById('preview');
+const statusBox=document.getElementById('status'); let mode='text';
+function setMode(next){mode=next;textMode.classList.toggle('active',next==='text');photoMode.classList.toggle('active',next==='photo');photoCard.style.display=next==='photo'?'block':'none';statusBox.textContent='';}
+textMode.addEventListener('click',()=>setMode('text'));photoMode.addEventListener('click',()=>setMode('photo'));
+photoFile.addEventListener('change',()=>{const f=photoFile.files&&photoFile.files[0];if(!f)return;if(!f.type.startsWith('image/')){statusBox.textContent='Please choose an image file.';return;}preview.src=URL.createObjectURL(f);preview.style.display='block';statusBox.textContent='Photo selected: '+f.name;});
+document.getElementById('generate').addEventListener('click',()=>{const prompt=document.getElementById('prompt').value.trim();if(!prompt){statusBox.textContent='Please describe the video you want first.';return;}if(mode==='photo'&&!photoFile.files.length){statusBox.textContent='Please upload a photo for photo-to-video.';return;}statusBox.textContent='Your '+(mode==='text'?'text-to-video':'photo-to-video')+' request is ready. AI generation will be enabled after we connect a video engine.';});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body>
+</html>

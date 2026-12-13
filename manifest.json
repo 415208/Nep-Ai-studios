@@ -1,0 +1,9 @@
+{
+  "name": "NEP AI STUDIO",
+  "short_name": "NEP AI",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090b16",
+  "theme_color": "#090b16",
+  "description": "Create video concepts from text prompts and photos."
+}
