@@ -1,14 +1,15 @@
 
 {
-  "name": "NEP AI STUDIO",
+  "id": "/Nep-Ai-studios/",
+  "name": "NEP AI STUDIOS",
   "short_name": "NEP AI",
-  "description": "Create amazing AI videos from text and photos.",
-  "start_url": "./",
-  "scope": "./",
+  "description": "Your personal AI creative studio",
+  "start_url": "/Nep-Ai-studios/",
+  "scope": "/Nep-Ai-studios/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#080B16",
-  "theme_color": "#080B16",
+  "background_color": "#080B18",
+  "theme_color": "#080B18",
   "icons": [
     {
       "src": "icon-192.png",
